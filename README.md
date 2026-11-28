@@ -48,9 +48,11 @@
 `数据 > 代理 > DNS` 开启日志，`配置 > 测试规则` 检查：
 
 ```text
+router.asus.com                   -> DIRECT
 www.xiaohongshu.com               -> DIRECT
 sns-webpic-qc.xhscdn.com          -> DIRECT
 tieba.baidu.com                   -> DIRECT
+dl.steam.ksyna.com                -> DIRECT
 www.google.com                    -> 代理策略
 www.apple.com                     -> 苹果服务（默认 DIRECT）
 www.icloud.com                    -> 苹果服务（默认 DIRECT）
