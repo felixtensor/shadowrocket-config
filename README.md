@@ -54,6 +54,7 @@ sns-webpic-qc.xhscdn.com          -> DIRECT
 tieba.baidu.com                   -> DIRECT
 dl.steam.ksyna.com                -> DIRECT
 www.google.com                    -> 代理策略
+aistudio.google.com               -> AI
 www.apple.com                     -> 苹果服务（默认 DIRECT）
 www.icloud.com                    -> 苹果服务（默认 DIRECT）
 gspe1-ssl.ls.apple.com             -> PROXY（AppleNews 优先）
@@ -66,9 +67,9 @@ ping0.cc                          -> IP检测
 2606:4700:4700::1111              -> FINAL / PROXY
 ```
 
-常见 IP 查询、纯度和泄露检测站点走 `IP检测` 策略组，列表维护在 [rules/IPCheck.list](rules/IPCheck.list)，
-修改后重新“使用配置”更新规则集。`IP检测` 默认跟随 `PROXY`，要查某个服务的出口，把它切到和该服务
-策略组相同的选项。
+自维护规则集位于 `rules/`：
+- [rules/AI.list](rules/AI.list)：OpenAI、Claude、Gemini、Grok、Copilot、Apple Intelligence、Cursor 等 AI 服务走 `AI` 策略组，避免上游规则集停更或误拉公共 CDN / 支付域名。
+- [rules/IPCheck.list](rules/IPCheck.list)：常见 IP 查询、纯度和泄露检测站点走 `IP检测` 策略组。默认跟随 `PROXY`，要查某个服务的出口，把它切到和该服务策略组相同的选项。修改规则集后重新“使用配置”生效。
 
 页面显示的是节点的落地出口 IP，中转 / IPLC 节点会和订阅里的服务器地址不同，属正常。ipcheck.ing、
 ip.skk.moe 的国内来源故意走直连，那一栏显示本地 IP 说明分流正常。
