@@ -16,7 +16,8 @@
 
 ## 已知限制
 
-- `[Host]` 里的 DoH bootstrap 固定为 IPv4，纯 IPv6 网络下要自己改成 IPv6 地址。
+- 国内 DoH 默认填 IPv4 地址：带 NAT64 的纯 IPv6 网络由 `ipv6-only-if-no-ipv4-dns = true`
+  合成访问；无 NAT64 的纯 IPv6 网络需自行补充 `https://[2400:3200::1]/dns-query#no-h3`。
 - 即使 `ipv6 = false`，节点域名能解析出 AAAA 时仍会走节点的 IPv6 地址。
 - 内置 Country MMDB 是否含 IPv6 段未知，换成 [GeoIP 说明](geoip.md) 里的数据库后已实测覆盖 CN IPv6。
-- WebRTC 的 STUN 伪装应答由共用模块负责，见 [NoDNSLeak 说明](nodnsleak.md#stun)。
+- WebRTC 的 IPv6 泄露靠 `设置 > UDP > 禁用 STUN` 兜，这项必须开，原因见 [NoDNSLeak 说明](nodnsleak.md#stun)。
