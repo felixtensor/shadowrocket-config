@@ -18,16 +18,14 @@
 | 模块 | 用途 | 必选 | 订阅链接 | 文档 |
 | --- | --- | --- | --- | --- |
 | `NoDNSLeak.sgmodule` | DNS、代理 fallback、节点解析、53 端口劫持 | 是 | [link](https://raw.githubusercontent.com/felixtensor/shadowrocket-config/main/modules/core/NoDNSLeak.sgmodule) | [说明](docs/nodnsleak.md) |
-| `YouTube.sgmodule` | iOS / iPadOS 客户端去广告、拦遥测、画中画、后台播放；只解密接口域名 | 否 | [link](https://raw.githubusercontent.com/felixtensor/shadowrocket-config/main/modules/apps/YouTube.sgmodule) | [说明](docs/youtube.md) |
+| `YouTube.sgmodule` | iOS / iPadOS 客户端去广告、拦遥测、画中画、后台播放 | 否 | [link](https://raw.githubusercontent.com/felixtensor/shadowrocket-config/main/modules/apps/YouTube.sgmodule) | [说明](docs/youtube.md) |
+| `APNs.sgmodule` | 修复未在国区上架应用（Telegram、X 等）的推送 | 否 | [link](https://raw.githubusercontent.com/felixtensor/shadowrocket-config/main/modules/apps/APNs.sgmodule) | [说明](docs/apns.md) |
 | `CorpDirect.example.sgmodule` | 公司网段与内网 DNS 模板 | 否 | 复制为本地文件 | [说明](docs/corpdirect.md) |
-
-`modules/core/` 放改路由和 DNS 行为的模块，`modules/apps/` 放需要 HTTPS 解密的应用增强
-模块。每个模块在 `docs/` 下有一份同名文档。
 
 ## 安装
 
 1. `配置 > 右上角 + > 下载配置` 添加一份主配置。
-2. `配置 > 模块 > 右上角 +` 添加并启用 `NoDNSLeak.sgmodule`，按需添加其他模块。
+2. `配置 > 模块 > 右上角 +` 添加并启用 `NoDNSLeak.sgmodule`。其他模块按需添加，设置见上表对应的文档。
 3. 首页添加自己的节点订阅。订阅 URL、节点密码、UUID、私钥都不要提交到 Git。
 4. 对主配置执行一次“使用配置”，断开并重新连接；全局路由选择“配置”。
 
@@ -39,7 +37,6 @@
 - `设置 > 隧道 > 包括本地网络`：关闭。
 - `设置 > UDP > 启用转发`：节点支持 UDP 时开启。
 - `设置 > UDP > 禁用 STUN`：开启。
-- HTTPS 解密：默认关闭，仅启用 `YouTube.sgmodule` 时开启，解密范围由模块限定。
 - `设置 > GeoLite2 数据库`：填好国家与 ASN 数据源并开启自动后台更新，见 [GeoIP 说明](docs/geoip.md)。
 - `配置文件 ⓘ > 通用 > 启用IPv6`：跟随主配置，不要手动改，切换请换配置文件。
 
@@ -67,9 +64,12 @@ ping0.cc                          -> IP检测
 2606:4700:4700::1111              -> FINAL / PROXY
 ```
 
-自维护规则集位于 `rules/`：
-- [rules/AI.list](rules/AI.list)：OpenAI、Claude、Gemini、Grok、Copilot、Apple Intelligence、Cursor 等 AI 服务走 `AI` 策略组，避免上游规则集停更或误拉公共 CDN / 支付域名。
-- [rules/IPCheck.list](rules/IPCheck.list)：常见 IP 查询、纯度和泄露检测站点走 `IP检测` 策略组。默认跟随 `PROXY`，要查某个服务的出口，把它切到和该服务策略组相同的选项。修改规则集后重新“使用配置”生效。
+| 自维护规则集 | 策略组 | 用途 |
+| --- | --- | --- |
+| [AI.list](rules/AI.list) | `AI` | OpenAI、Claude、Gemini 等 AI 服务 |
+| [IPCheck.list](rules/IPCheck.list) | `IP检测`（默认跟随 `PROXY`） | IP 查询、纯度和泄露检测 |
+
+要核对某个服务的出口，将 `IP检测` 切到与该服务策略组相同的选项。修改规则集后，重新「使用配置」使其生效。
 
 页面显示的是节点的落地出口 IP，中转 / IPLC 节点会和订阅里的服务器地址不同，属正常。ipcheck.ing、
 ip.skk.moe 的国内来源故意走直连，那一栏显示本地 IP 说明分流正常。

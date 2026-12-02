@@ -1,0 +1,20 @@
+#!name=APNs Fix for Main Config
+#!desc=修复 Telegram、X 等应用在国内收不到推送的问题。APNs 连接走代理，保留 TLS 加密
+
+[Rule]
+# Apple 的 APNs 域名范围为 *.push.apple.com（https://support.apple.com/101555）。
+# 覆盖 courier、编号 courier、courier2 和 init 等设备端域名，也会匹配同后缀的推送发送 API。
+# 设备端长连接使用 TCP 5223，无法连接时回退到 TCP 443。
+DOMAIN-SUFFIX,push.apple.com,PROXY
+
+# 连接直接使用 IP 时，以 Apple 公布的网段兜底（https://support.apple.com/en-ph/102266）。
+# no-resolve 避免为匹配网段而额外查询 DNS。其余 Apple 流量继续按主配置匹配。
+IP-CIDR,17.249.0.0/16,PROXY,no-resolve
+IP-CIDR,17.252.0.0/16,PROXY,no-resolve
+IP-CIDR,17.57.144.0/22,PROXY,no-resolve
+IP-CIDR,17.188.128.0/18,PROXY,no-resolve
+IP-CIDR,17.188.20.0/23,PROXY,no-resolve
+IP-CIDR,2620:149:a44::/48,PROXY,no-resolve
+IP-CIDR,2403:300:a42::/48,PROXY,no-resolve
+IP-CIDR,2403:300:a51::/48,PROXY,no-resolve
+IP-CIDR,2a01:b740:a42::/48,PROXY,no-resolve
