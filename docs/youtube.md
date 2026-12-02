@@ -1,23 +1,28 @@
 # YouTube.sgmodule
 
-YouTube / YouTube Music 客户端去广告、拦遥测、画中画、后台播放。只对 iOS / iPadOS 生效，
-可选。
+适用于 iOS / iPadOS 上的 YouTube 和 YouTube Music，提供去广告、拦截遥测、画中画和后台播放。按需启用。
 
-## 前提
+## 配置方法
 
-- 开启 HTTPS 解密并信任 CA 证书，范围见[解密范围](#解密范围)。不装证书就只能放弃站内去广告。
-- 全局路由选「配置」，否则 URL Rewrite 的 REJECT 不执行，后台播放静默失效。
+1. 在 `配置 > 模块 > 右上角 +` 添加并启用 [YouTube.sgmodule](https://raw.githubusercontent.com/felixtensor/shadowrocket-config/main/modules/apps/YouTube.sgmodule)。
+2. 在 Shadowrocket 开启 HTTPS 解密，安装并信任 CA 证书，将「全局路由」设为「配置」。
+3. 需要后台播放时，在 `YouTube > 设置` 的列表底部开启「后台播放」，然后强制退出并重开 YouTube。
 
-## 使用
+## 验证与排查
 
-后台播放的开关要手动开一次，脚本只负责把它注入设置页：`YouTube > 设置 > 后台播放`，在列表
-最末尾。改完强制退出 YouTube 重开。
+用一个没看过的视频测试，避免命中缓存。
 
-验证时换一个没看过的视频，客户端按 videoId 缓存 player 响应。
+- 功能均未生效时，检查 HTTPS 解密、CA 证书信任状态和全局路由。
+- 只有后台播放未生效时，检查 YouTube 设置底部的「后台播放」开关。
+- 部分地区的客户端使用加密的播放器响应，可能只能拦截部分广告，画中画和后台播放也可能失效。
 
-## 参数
+## 解密范围
 
-`argument="{}"` 表示全用默认值，要改就写成 `{"captionLang":"zh-Hans","blockShorts":true}`。
+模块仅解密 `youtubei.googleapis.com`、`www.youtube.com` 和 `s.youtube.com`。
+
+## 可选参数
+
+`argument="{}"` 使用默认值。例如，要将字幕翻译成简体中文并隐藏 Shorts 按钮，将模块脚本的参数改为 `argument="{\"captionLang\":\"zh-Hans\",\"blockShorts\":true}"`。
 
 | 参数 | 默认 | 说明 |
 | --- | --- | --- |
@@ -27,36 +32,4 @@ YouTube / YouTube Music 客户端去广告、拦遥测、画中画、后台播�
 | `blockShorts` | `false` | 隐藏 Shorts 按钮 |
 | `debug` | `false` | 输出更多日志 |
 
-## 解密范围
-
-| 主机 | 用途 |
-| --- | --- |
-| `youtubei.googleapis.com` | 改写 player、设置页和列表接口 |
-| `www.youtube.com`、`s.youtube.com` | 拦遥测和独立广告请求 |
-
-视频域名 `*.googlevideo.com` 不解密。
-
-## 限制
-
-画中画和后台播放靠改写 `/youtubei/v1/player` 的 `playabilityStatus`，去广告靠删除同一份
-响应里的 `adPlacements`、`adSlots`。客户端在部分区域把 player 响应塞进 initplayback 的
-加密 onesie 流，脚本够不到，这些区域只剩部分去广告。
-
-上游 [Maasea/sgmodule](https://github.com/Maasea/sgmodule) 的完整方案会解密
-`*.googlevideo.com`，由 `youtube.request.js` 把 initplayback 重定向到作者的 Cloudflare
-Worker 解 onesie。Worker 只承担 onesie 的加解密，TLS 仍在手机上终结，视频流量和 QUIC
-回退的开销都在本机。
-
-## 排查
-
-| 症状 | 原因 |
-| --- | --- |
-| 广告、画中画、后台都不稳定 | 客户端走了 onesie，见[限制](#限制) |
-| 画中画有了，后台没有 | 设置页开关没打开，或视频有缓存 |
-| 全都没有 | HTTPS 解密没开，或全局路由不是「配置」 |
-
-## 升级
-
-脚本来自 [Maasea/sgmodule](https://github.com/Maasea/sgmodule)，固定在 commit
-`65075cdb388fc5e3094afd7e7314c67b243f3525`，不跟随 `master`。YouTube 改协议时手动改模块里的
-commit 号。
+脚本版本由模块的 `script-path` 固定，来源为 [Maasea/sgmodule](https://github.com/Maasea/sgmodule)。
