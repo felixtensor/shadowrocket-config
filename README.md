@@ -19,7 +19,7 @@
 | --- | --- | --- | --- | --- |
 | `NoDNSLeak.sgmodule` | DNS、代理 fallback、节点解析、53 端口劫持 | 是 | [link](https://raw.githubusercontent.com/felixtensor/shadowrocket-config/main/modules/core/NoDNSLeak.sgmodule) | [说明](docs/nodnsleak.md) |
 | `YouTube.sgmodule` | iOS / iPadOS 客户端去广告、拦遥测、画中画、后台播放 | 否 | [link](https://raw.githubusercontent.com/felixtensor/shadowrocket-config/main/modules/apps/YouTube.sgmodule) | [说明](docs/youtube.md) |
-| `APNs.sgmodule` | 修复未在国区上架应用（Telegram、X 等）的推送 | 否 | [link](https://raw.githubusercontent.com/felixtensor/shadowrocket-config/main/modules/apps/APNs.sgmodule) | [说明](docs/apns.md) |
+| `APNs.sgmodule` | 将进入隧道的 APNs 连接交给代理 | 否 | [link](https://raw.githubusercontent.com/felixtensor/shadowrocket-config/main/modules/apps/APNs.sgmodule) | [说明](docs/apns.md) |
 | `CorpDirect.example.sgmodule` | 公司网段与内网 DNS 模板 | 否 | 复制为本地文件 | [说明](docs/corpdirect.md) |
 
 ## 安装
@@ -32,13 +32,16 @@
 ## 必须设置
 
 - `设置 > 代理 > 代理类型 > None`（TUN Only，主配置已通过 `compatibility-mode = 3` 强制锁定）。
-- `设置 > 隧道 > 强制路由`：开启。
-- `设置 > 隧道 > 包括所有网络`：开启。
-- `设置 > 隧道 > 包括本地网络`：关闭。
+- `设置 > 隧道 > 强制路由`：开启，在「包括所有网络」关闭时生效。
+- `设置 > 隧道 > 包括本地网络`：可见时关闭。
 - `设置 > UDP > 启用转发`：节点支持 UDP 时开启。
 - `设置 > UDP > 禁用 STUN`：开启。
 - `设置 > GeoLite2 数据库`：填好国家与 ASN 数据源并开启自动后台更新，见 [GeoIP 说明](docs/geoip.md)。
 - `配置文件 ⓘ > 通用 > 启用IPv6`：跟随主配置，不要手动改，切换请换配置文件。
+
+配对 Apple Watch 的 iPhone 建议关闭 `设置 > 隧道 > 包括所有网络`。如果手表借用 iPhone
+联网时天气或 App Store 加载失败，关闭该开关后断开并重连 VPN。需要将系统 APNs 连接纳入
+隧道时，见 [APNs 设置与 Apple Watch 兼容性](docs/apns.md#apple-watch-兼容性)。
 
 ## 验证
 
