@@ -13,9 +13,6 @@ PROXY 域名               -> 代理服务器远端解析
 局域网和公司内网域名     -> system 或指定内网 DNS
 ```
 
-模块只处理进入 Shadowrocket 的流量。按推荐设置关闭「包括所有网络」后，系统仍可按 VPN 的
-[排除路由](ipv6.md#隧道与排除路由)绕过隧道。改动隧道设置后请重连，再验证实际解析和出口。
-
 AliDNS 与 DNSPod 均使用证书含 IP SAN 的直连 DoH 地址并附带 `#no-h3`，省去 `[Host]` 静态
 映射，同时具备双服务商主备任播冗余。`fallback-dns-server` 附带 `#proxy&no-h3`，避免在
 `block-quic = all-proxy` 或无 UDP 节点下先探测 HTTP/3 超时；注意若国内四路 DoH 同时超时，
