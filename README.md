@@ -10,8 +10,8 @@
 
 | 文件 | 说明 | 订阅链接 | 文档 |
 | --- | --- | --- | --- |
-| `Main.conf` | 启用 IPv6 | [link](https://raw.githubusercontent.com/felixtensor/shadowrocket-config/main/Main.conf) | [说明](docs/ipv6.md) |
-| `Main_no_ipv6.conf` | 关闭 IPv6 | [link](https://raw.githubusercontent.com/felixtensor/shadowrocket-config/main/Main_no_ipv6.conf) | [说明](docs/ipv6.md) |
+| `Main.conf` | 启用 AAAA 查询 | [link](https://raw.githubusercontent.com/felixtensor/shadowrocket-config/main/Main.conf) | [说明](docs/ipv6.md) |
+| `Main_no_ipv6.conf` | 关闭 AAAA 查询 | [link](https://raw.githubusercontent.com/felixtensor/shadowrocket-config/main/Main_no_ipv6.conf) | [说明](docs/ipv6.md) |
 
 ## 模块
 
@@ -33,16 +33,18 @@
 
 - `设置 > 代理 > 代理类型 > None`（TUN Only，主配置已通过 `compatibility-mode = 3` 强制锁定）。
 - `设置 > 隧道 > 强制路由`：开启。
-- `设置 > 隧道 > 包括所有网络`：开启。
-- `设置 > 隧道 > 包括本地网络`：关闭。
+- `设置 > 隧道 > 包括所有网络`：默认关闭。之前开启过的用户需手动关闭并重连 VPN。
+- `设置 > 隧道 > 包括本地网络`：可见时关闭。
 - `设置 > UDP > 启用转发`：节点支持 UDP 时开启。
 - `设置 > UDP > 禁用 STUN`：开启。
 - `设置 > GeoLite2 数据库`：填好国家与 ASN 数据源并开启自动后台更新，见 [GeoIP 说明](docs/geoip.md)。
 - `配置文件 ⓘ > 通用 > 启用IPv6`：跟随主配置，不要手动改，切换请换配置文件。
 
+需要代理系统推送时，见 [APNs 设置与 Apple Watch 兼容性](docs/apns.md)。
+
 ## 验证
 
-`数据 > 代理 > DNS` 开启日志，`配置 > 测试规则` 检查：
+在 `配置 > 测试规则` 检查规则匹配：
 
 ```text
 router.asus.com                   -> DIRECT
@@ -73,7 +75,8 @@ ping0.cc                          -> IP检测
 
 页面显示的是节点的落地出口 IP，中转 / IPLC 节点会和订阅里的服务器地址不同，属正常。ipcheck.ing、
 ip.skk.moe 的国内来源故意走直连，那一栏显示本地 IP 说明分流正常。
-DNS 泄露测试见 [NoDNSLeak 说明](docs/nodnsleak.md)。
+重连后访问直连和代理站点，在 `数据 > 代理` 核对实际策略和 DNS 日志。
+DNS 泄露测试见 [NoDNSLeak 说明](docs/nodnsleak.md#读测试结果)。
 
 ## 参考
 

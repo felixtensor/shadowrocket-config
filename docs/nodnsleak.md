@@ -9,7 +9,7 @@ DIRECT 域名             -> AliDNS (223.5.5.5/223.6.6.6) / DNSPod (1.12.12.12/1
 DIRECT DNS 失败回退      -> Cloudflare DoH（#proxy&no-h3），经代理
 PROXY 域名               -> 代理服务器远端解析
 代理节点域名             -> AliDNS / DNSPod IP 直连 DoH，无需明文 DNS bootstrap
-普通 UDP/TCP 53          -> Shadowrocket 全量劫持
+进入隧道的 UDP/TCP 53   -> Shadowrocket 劫持
 局域网和公司内网域名     -> system 或指定内网 DNS
 ```
 

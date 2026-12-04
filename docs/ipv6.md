@@ -6,13 +6,14 @@
 
 两份配置均为 `prefer-ipv6 = false`，只差 `[General]` 的两个开关：`ipv6`、`ipv6-only-if-no-ipv4-dns`。
 
-分流规则和 `tun-excluded-routes` 完全相同。两份配置的 `tun-excluded-routes` 都排除了
-`::1/128`、`fc00::/7`、`fe80::/10`、`ff00::/8`：即使切到 `Main_no_ipv6.conf` 关闭 `AAAA`
-查询，AirDrop、Bonjour 和 HomeKit / Matter 依赖的本地 IPv6（链路本地、唯一本地、组播）也
-不会被强行塞进隧道，同时公网 IPv6（`2000::/3`）仍受隧道接管。
+分流规则和 `tun-excluded-routes` 完全相同，都含 `::1/128`、`fc00::/7`、`fe80::/10`、`ff00::/8`。
+关闭「包括所有网络」时，「强制路由」将纳入路由绑定到隧道，将排除路由绑定到主网络接口。
+开启「包括所有网络」时，系统忽略「强制路由」和 VPN 配置中的 `excludedRoutes`，保留系统例外。
+[Apple 的 VPN 路由说明](https://developer.apple.com/documentation/networkextension/routing-your-vpn-network-traffic) ·
+[WWDC 对排除路由的说明](https://developer.apple.com/videos/play/wwdc2025/234/?time=374)
 
-`ipv6` 只是 DNS 层开关，管的是查不查 AAAA，代理流量的出口 IP 族由节点决定。切换请换配置
-文件，不要在 `配置文件 ⓘ > 通用 > 启用IPv6` 里手动改。
+`ipv6` 控制 Shadowrocket 的 AAAA 查询。系统仍可建立 IPv6 连接，代理出口的 IP 族由节点决定。
+切换请换配置文件，不要在 `配置文件 ⓘ > 通用 > 启用IPv6` 里手动改。
 
 ## 已知限制
 
