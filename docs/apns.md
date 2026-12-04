@@ -5,12 +5,11 @@
 ## 配置方法
 
 1. 需要代理推送时，在 `配置 > 模块 > 右上角 +` 添加并启用 [APNs.sgmodule](https://raw.githubusercontent.com/felixtensor/shadowrocket-config/main/modules/apps/APNs.sgmodule)。
-2. 沿用 [README 的隧道设置](../README.md#必须设置)。关闭「包括所有网络」时，「包括 APNs」为灰色。
-   模块只对进入隧道的 APNs 连接分流，重连后查看实际连接和推送。
-   [Shadowrocket 手册](https://github.com/LOWERTOP/Shadowrocket#隧道) ·
-   [Apple 的 APNs 路由说明](https://developer.apple.com/documentation/networkextension/nevpnprotocol/excludeapns)
+2. 沿用 [README 的隧道设置](../README.md#必须设置)。模块只对进入隧道的 APNs 连接分流，重连后查看实际连接和推送。
 3. 若重新接入网络后，代理日志仍没有 APNs 连接，且确需代理，再尝试同时开启「包括所有网络」和「包括 APNs」。
    重连后复测推送和手表借网。手表加载失败时，关闭「包括所有网络」并重连。
+   [Shadowrocket 手册](https://github.com/LOWERTOP/Shadowrocket#隧道) ·
+   [Apple 的 APNs 路由说明](https://developer.apple.com/documentation/networkextension/nevpnprotocol/excludeapns)
 
 ## 节点建议
 
