@@ -9,9 +9,12 @@ DIRECT 域名             -> AliDNS (223.5.5.5/223.6.6.6) / DNSPod (1.12.12.12/1
 DIRECT DNS 失败回退      -> Cloudflare DoH（#proxy&no-h3），经代理
 PROXY 域名               -> 代理服务器远端解析
 代理节点域名             -> AliDNS / DNSPod IP 直连 DoH，无需明文 DNS bootstrap
-普通 UDP/TCP 53          -> Shadowrocket 全量劫持
+进入隧道的 UDP/TCP 53   -> Shadowrocket 劫持
 局域网和公司内网域名     -> system 或指定内网 DNS
 ```
+
+模块只处理进入 Shadowrocket 的流量。按推荐设置关闭「包括所有网络」后，系统仍可按 VPN 的
+[排除路由](ipv6.md#隧道与排除路由)绕过隧道。改动隧道设置后请重连，再验证实际解析和出口。
 
 AliDNS 与 DNSPod 均使用证书含 IP SAN 的直连 DoH 地址并附带 `#no-h3`，省去 `[Host]` 静态
 映射，同时具备双服务商主备任播冗余。`fallback-dns-server` 附带 `#proxy&no-h3`，避免在

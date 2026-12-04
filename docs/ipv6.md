@@ -5,19 +5,22 @@
 ## 两份主配置
 
 两份配置均为 `prefer-ipv6 = false`，只差 `[General]` 的两个开关：`ipv6`、`ipv6-only-if-no-ipv4-dns`。
+`ipv6` 控制 Shadowrocket 的 AAAA 查询，`ipv6-only-if-no-ipv4-dns` 控制仅有 IPv6 DNS 时的网络识别。
+系统仍可建立 IPv6 连接，代理流量的出口 IP 族由节点决定。需要切换时换用另一份配置文件。
 
-两份配置的分流规则和 `tun-excluded-routes` 完全相同。Shadowrocket 手册将该项定义为按 IP 网段
-绕过 TUN。列表包含 `::1/128`、`fc00::/7`、`fe80::/10`、`ff00::/8`，覆盖回环、唯一本地、
-链路本地和组播地址。[Shadowrocket 手册的通用参数](https://github.com/LOWERTOP/Shadowrocket#通用参数)
+## 隧道与排除路由
 
-开启「包括所有网络」（`includeAllNetworks`）后，Apple 的 Network Extension 忽略系统排除路由
-`excludedRoutes` 及「强制路由」（`enforceRoutes`）。系统定义的例外仍适用。关闭「包括所有网络」
-时，「强制路由」可让适用的隧道路由优先于本地路由。
+两份配置共用分流规则和 `tun-excluded-routes`。后者按 IP 网段绕过 TUN，列表包含
+`::1/128`、`fc00::/7`、`fe80::/10`、`ff00::/8` 等本地 IPv6 网段。
+[Shadowrocket 手册的通用参数](https://github.com/LOWERTOP/Shadowrocket#通用参数)
+
+- **推荐设置**是关闭「包括所有网络」、开启「强制路由」。系统将 VPN 纳入路由绑定到隧道，
+  将排除路由绑定到当前主网络接口。
+- 开启「包括所有网络」（`includeAllNetworks`）后，系统忽略 VPN 配置中的 `excludedRoutes`
+  和「强制路由」（`enforceRoutes`）。系统定义的例外仍适用。
+
 [Apple 的 VPN 路由说明](https://developer.apple.com/documentation/networkextension/routing-your-vpn-network-traffic) ·
 [WWDC 对排除路由的说明](https://developer.apple.com/videos/play/wwdc2025/234/?time=374)
-
-`ipv6` 只是 DNS 层开关，管的是查不查 AAAA，代理流量的出口 IP 族由节点决定。切换请换配置
-文件，不要在 `配置文件 ⓘ > 通用 > 启用IPv6` 里手动改。
 
 ## 已知限制
 
