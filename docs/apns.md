@@ -1,6 +1,6 @@
 # APNs.sgmodule
 
-将进入 Shadowrocket 的 APNs 连接交给 `PROXY`。按需启用，HTTPS 解密可保持关闭。
+用于修复 Telegram、X 等应用在国内收不到推送的问题。按需启用，HTTPS 解密可保持关闭。
 
 ## 配置方法
 

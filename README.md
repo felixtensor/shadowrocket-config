@@ -19,7 +19,7 @@
 | --- | --- | --- | --- | --- |
 | `NoDNSLeak.sgmodule` | DNS、代理 fallback、节点解析、53 端口劫持 | 是 | [link](https://raw.githubusercontent.com/felixtensor/shadowrocket-config/main/modules/core/NoDNSLeak.sgmodule) | [说明](docs/nodnsleak.md) |
 | `YouTube.sgmodule` | iOS / iPadOS 客户端去广告、拦遥测、画中画、后台播放 | 否 | [link](https://raw.githubusercontent.com/felixtensor/shadowrocket-config/main/modules/apps/YouTube.sgmodule) | [说明](docs/youtube.md) |
-| `APNs.sgmodule` | 将进入隧道的 APNs 连接交给代理 | 否 | [link](https://raw.githubusercontent.com/felixtensor/shadowrocket-config/main/modules/apps/APNs.sgmodule) | [说明](docs/apns.md) |
+| `APNs.sgmodule` | 修复未在国区上架应用（Telegram、X 等）的推送 | 否 | [link](https://raw.githubusercontent.com/felixtensor/shadowrocket-config/main/modules/apps/APNs.sgmodule) | [说明](docs/apns.md) |
 | `CorpDirect.example.sgmodule` | 公司网段与内网 DNS 模板 | 否 | 复制为本地文件 | [说明](docs/corpdirect.md) |
 
 ## 安装
