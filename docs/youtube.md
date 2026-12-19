@@ -18,7 +18,11 @@
 
 ## 解密范围
 
-模块仅解密 `youtubei.googleapis.com`、`www.youtube.com` 和 `s.youtube.com`。
+本模块仅解密 `youtubei.googleapis.com`、`www.youtube.com` 和 `s.youtube.com`，
+不解密 `*.googlevideo.com` 视频流。
+
+搭配 [NoDNSLeak](nodnsleak.md) 使用时，`block-quic = all-proxy` 会阻止代理流量使用 QUIC。
+视频连接回退到 TCP 属正常现象，无需调整全局设置。
 
 ## 可选参数
 
