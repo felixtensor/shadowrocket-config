@@ -52,7 +52,7 @@ www.xiaohongshu.com               -> DIRECT
 sns-webpic-qc.xhscdn.com          -> DIRECT
 tieba.baidu.com                   -> DIRECT
 dl.steam.ksyna.com                -> DIRECT
-www.google.com                    -> 代理策略
+www.google.com                    -> 谷歌服务（默认 PROXY）
 aistudio.google.com               -> AI
 www.apple.com                     -> 苹果服务（默认 DIRECT）
 www.icloud.com                    -> 苹果服务（默认 DIRECT）
@@ -69,9 +69,12 @@ ping0.cc                          -> IP检测
 | 自维护规则集 | 策略组 | 用途 |
 | --- | --- | --- |
 | [AI.list](rules/AI.list) | `AI` | OpenAI、Claude、Gemini 等 AI 服务 |
-| [IPCheck.list](rules/IPCheck.list) | `IP检测`（默认跟随 `PROXY`） | IP 查询、纯度和泄露检测 |
+| [Apple.list](rules/Apple.list) | `苹果服务`（默认 `DIRECT`） | Apple、iCloud、App Store 等服务 |
+| [IPCheck.list](rules/IPCheck.list)（已弃用） | `IP检测` | 仅供旧版配置使用，停止维护 |
 
-要核对某个服务的出口，将 `IP检测` 切到与该服务策略组相同的选项。修改规则集后，重新「使用配置」使其生效。
+新版配置使用 SynlenceRule 的 [IpGeoDetect](https://github.com/SynlenceLab/SynlenceRule/blob/main/Rules/Shadowrocket/IpGeoDetect/IpGeoDetect.list)。
+要核对某个服务的出口，将 `IP检测`（默认跟随 `PROXY`）切到与该服务策略组相同的选项。
+修改规则集后，重新「使用配置」使其生效。
 
 页面显示的是节点的落地出口 IP，中转 / IPLC 节点会和订阅里的服务器地址不同，属正常。ipcheck.ing、
 ip.skk.moe 的国内来源故意走直连，那一栏显示本地 IP 说明分流正常。
@@ -82,4 +85,6 @@ DNS 泄露测试见 [NoDNSLeak 说明](docs/nodnsleak.md#读测试结果)。
 
 - [LOWERTOP](https://lowertop.github.io/Shadowrocket/lazy_group.conf)
 - [Johnshall](https://github.com/Johnshall/Shadowrocket-ADBlock-Rules-Forever)
+- [SynlenceRule](https://github.com/SynlenceLab/SynlenceRule)
+- [Loyalsoldier/surge-rules](https://github.com/Loyalsoldier/surge-rules)
 - [社区手册](https://github.com/LOWERTOP/Shadowrocket)

@@ -1,0 +1,88 @@
+# Apple services. Edit this file directly. Keep AI and AppleNews ahead of it.
+# See https://support.apple.com/101555 for service hosts.
+# Use exact hosts on shared CDNs. Never match a shared provider's entire suffix.
+
+# Account, device services, updates and APNs (optional APNs module takes priority)
+DOMAIN-SUFFIX,apple.com
+DOMAIN-SUFFIX,apple.cn
+DOMAIN-SUFFIX,apple.com.cn
+DOMAIN-SUFFIX,apple
+DOMAIN-SUFFIX,apple-dns.net
+DOMAIN-SUFFIX,apple-dns.cn
+DOMAIN-SUFFIX,apple-dns.com
+DOMAIN-SUFFIX,apple-dns.com.cn
+DOMAIN-SUFFIX,aaplimg.com
+DOMAIN-SUFFIX,cdn-apple.com
+DOMAIN-SUFFIX,apple-mapkit.com
+DOMAIN-SUFFIX,apple-livephotoskit.com
+DOMAIN-SUFFIX,apzones.com
+DOMAIN-SUFFIX,appleschoolcontent.com
+DOMAIN-SUFFIX,axm-usercontent-apple.com
+
+# iCloud, Mail and CloudKit
+DOMAIN-SUFFIX,icloud.com
+DOMAIN-SUFFIX,icloud.com.cn
+DOMAIN-SUFFIX,icloud.de
+DOMAIN-SUFFIX,icloud.net.cn
+DOMAIN-SUFFIX,icloud-content.com
+DOMAIN-SUFFIX,icloud-content.com.cn
+DOMAIN-SUFFIX,icloud-sandbox.com
+DOMAIN-SUFFIX,apple-cloudkit.com
+DOMAIN-SUFFIX,me.com
+DOMAIN-SUFFIX,mac.com
+
+# App Store, developer services and media
+DOMAIN-SUFFIX,appstore.com
+DOMAIN-SUFFIX,appsto.re
+DOMAIN-SUFFIX,mzstatic.com
+DOMAIN-SUFFIX,itunes.com
+DOMAIN-SUFFIX,applemusic.com
+DOMAIN-SUFFIX,apple.news
+DOMAIN-SUFFIX,swift.org
+DOMAIN,notary-submissions-prod.s3-accelerate.amazonaws.com
+DOMAIN,notary-submissions-prod.s3.us-west-2.amazonaws.com
+
+# Apple-specific CDN aliases
+DOMAIN,appldnld.apple.com.edgesuite.net
+DOMAIN,ls.apple.com.edgesuite.net
+DOMAIN,apple-events.akamaized.net
+DOMAIN-SUFFIX,apple.com.edgekey.net
+DOMAIN-SUFFIX,icloud.com.edgekey.net
+DOMAIN-SUFFIX,itunes.com.edgekey.net
+DOMAIN-SUFFIX,apple.com.cdn20.com
+DOMAIN-SUFFIX,apple.com.mwcloudcdn.com
+DOMAIN-SUFFIX,apple.com.mwcname.com
+
+# Regional storefronts
+DOMAIN-SUFFIX,apple.com.hk
+DOMAIN-SUFFIX,apple.com.tw
+DOMAIN-SUFFIX,apple.com.sg
+DOMAIN-SUFFIX,apple.jp
+DOMAIN-SUFFIX,apple.co.jp
+DOMAIN-SUFFIX,apple.co.kr
+DOMAIN-SUFFIX,apple.co.uk
+DOMAIN-SUFFIX,apple.com.au
+DOMAIN-SUFFIX,apple.co.nz
+DOMAIN-SUFFIX,apple.ca
+DOMAIN-SUFFIX,apple.de
+DOMAIN-SUFFIX,apple.fr
+DOMAIN-SUFFIX,apple.it
+DOMAIN-SUFFIX,apple.es
+DOMAIN-SUFFIX,apple.in
+DOMAIN-SUFFIX,apple.com.br
+
+# Direct IP connections only. Never trigger a DNS lookup for these ranges.
+IP-CIDR,17.0.0.0/8,no-resolve
+IP-CIDR,63.92.224.0/19,no-resolve
+IP-CIDR,65.199.22.0/23,no-resolve
+IP-CIDR,139.178.128.0/18,no-resolve
+IP-CIDR,144.178.0.0/19,no-resolve
+IP-CIDR,144.178.36.0/22,no-resolve
+IP-CIDR,144.178.48.0/20,no-resolve
+IP-CIDR,192.35.50.0/24,no-resolve
+IP-CIDR,198.183.17.0/24,no-resolve
+IP-CIDR,205.180.175.0/24,no-resolve
+IP-CIDR,2403:300::/32,no-resolve
+IP-CIDR,2620:149::/32,no-resolve
+IP-CIDR,2a01:b740::/32,no-resolve
+IP-CIDR,2a01:b747::/32,no-resolve

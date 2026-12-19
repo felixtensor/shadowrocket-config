@@ -1,5 +1,5 @@
 # AI services. Cross-checked against Sukka (non_ip/ai.conf), v2fly
-# (geosite:category-ai-!cn) and ChinaMax_Domain.list.
+# (geosite:category-ai-!cn) and Loyalsoldier direct.txt.
 # Excludes shared infrastructure (stripe.com, auth0.com, sentry.io,
 # challenges.cloudflare.com, api.github.com), bulk weight hosts
 # (huggingface.co, ollama.com), and domestic CN AI (deepseek.com, kimi.com,
@@ -25,16 +25,19 @@ DOMAIN-SUFFIX,oaiusercontent.com
 DOMAIN-SUFFIX,openai.com
 DOMAIN-SUFFIX,openai.com.cdn.cloudflare.net
 DOMAIN-SUFFIX,openai.org
+DOMAIN-SUFFIX,openaifoundation.org
+DOMAIN-SUFFIX,openaimerge.com
 DOMAIN-SUFFIX,openaicom.imgix.net
+DOMAIN-SUFFIX,searchgpt.com
 DOMAIN-SUFFIX,sora.com
 DOMAIN-SUFFIX,turn.livekit.cloud
-DOMAIN-KEYWORD,chatgpt-async-webps
-DOMAIN-KEYWORD,openai
+DOMAIN-WILDCARD,chatgpt-async-webps-prod-*.webpubsub.azure.com
 IP-CIDR,24.199.123.28/32,no-resolve
 IP-CIDR,64.23.132.171/32,no-resolve
 
 # Anthropic / Claude
 DOMAIN,anthropic.auth0.com
+DOMAIN,anthropic.com.cdn.cloudflare.net
 DOMAIN,servd-anthropic-website.b-cdn.net
 DOMAIN-SUFFIX,ant.dev
 DOMAIN-SUFFIX,anthropic.com
@@ -58,13 +61,18 @@ DOMAIN-SUFFIX,claudeusercontent.com
 # Keep *-pa.googleapis.com and *.clients6.google.com here so Google.list does
 # not route them to a region-blocked 谷歌服务 node (e.g. HK).
 DOMAIN,ai.google.dev
+DOMAIN,aicode.clients.google.com
+DOMAIN,aicode.clients6.google.com
 DOMAIN,aicode.googleapis.com
 DOMAIN,aida.googleapis.com
 DOMAIN,aisandbox-pa.googleapis.com
+DOMAIN,alkalicore-pa.clients.google.com
 DOMAIN,alkalicore-pa.clients6.google.com
+DOMAIN,alkalimakersuite-pa.clients.google.com
 DOMAIN,alkalimakersuite-pa.clients6.google.com
 DOMAIN,antigravity-pa.googleapis.com
 DOMAIN,antigravity.googleapis.com
+DOMAIN,antigravity.static.usercontent.goog
 DOMAIN,appsgenaiserver-pa.clients.google.com
 DOMAIN,appsgenaiserver-pa.clients6.google.com
 DOMAIN,appsgenaiserver-pa.googleapis.com
@@ -80,14 +88,17 @@ DOMAIN,notebooklm-pa.googleapis.com
 DOMAIN,notebooklm.googleapis.com
 DOMAIN,robinfrontend-pa.googleapis.com
 DOMAIN,stitch.withgoogle.com
+DOMAIN,webchannel-alkalimakersuite-pa.clients.google.com
 DOMAIN,webchannel-alkalimakersuite-pa.clients6.google.com
 DOMAIN-SUFFIX,ai.studio
 DOMAIN-SUFFIX,aistudio.google.com
 DOMAIN-SUFFIX,antigravity-unleash.goog
 DOMAIN-SUFFIX,antigravity.google
+DOMAIN-SUFFIX,antigravity.google.com
 DOMAIN-SUFFIX,bard.google.com
 DOMAIN-SUFFIX,cloudcode-pa.googleapis.com
 DOMAIN-SUFFIX,colab.google
+DOMAIN-SUFFIX,colab.google.com
 DOMAIN-SUFFIX,deepmind.com
 DOMAIN-SUFFIX,deepmind.google
 DOMAIN-SUFFIX,flow.google
@@ -116,7 +127,9 @@ DOMAIN-SUFFIX,proactivebackend-pa.googleapis.com
 DOMAIN-SUFFIX,grok.com
 DOMAIN-SUFFIX,grok.x.com
 DOMAIN-SUFFIX,grokbot.com
+DOMAIN-SUFFIX,grokcli.io
 DOMAIN-SUFFIX,grokipedia.com
+DOMAIN-SUFFIX,grokusercontent.com
 DOMAIN-SUFFIX,x.ai
 
 # Microsoft, Azure AI & GitHub Copilot (keep Azure/GitHub endpoints above Microsoft.list)
@@ -126,6 +139,7 @@ DOMAIN,copilotprodattachments.blob.core.windows.net
 DOMAIN,production-copilot-host-westus.webpubsub.azure.com
 DOMAIN,sydney.bing.com
 DOMAIN-SUFFIX,ai.azure.com
+DOMAIN-SUFFIX,openai.azure.com
 DOMAIN-SUFFIX,copilot.cloud.microsoft
 DOMAIN-SUFFIX,copilot.com
 DOMAIN-SUFFIX,copilot.microsoft.com
@@ -140,6 +154,9 @@ DOMAIN,cp4.cloudflare.com
 
 # Meta AI (keep imagine.meta.com above Facebook.list)
 DOMAIN,imagine.meta.com
+DOMAIN,meta-ai-realtime.facebook.com
+DOMAIN-SUFFIX,ai.meta.com
+DOMAIN-SUFFIX,aidemos.meta.com
 DOMAIN-SUFFIX,meta.ai
 DOMAIN-SUFFIX,metaaiusercontent.com
 DOMAIN-SUFFIX,metaaivm.com
@@ -157,6 +174,7 @@ DOMAIN-SUFFIX,cursor.sh
 DOMAIN-SUFFIX,cursorapi.com
 DOMAIN-SUFFIX,cursorvm.com
 DOMAIN-SUFFIX,deepwiki.com
+DOMAIN-SUFFIX,deepwiki.org
 DOMAIN-SUFFIX,devin.ai
 DOMAIN-SUFFIX,grazie.ai
 DOMAIN-SUFFIX,grazie.aws.intellij.net
@@ -178,6 +196,7 @@ DOMAIN-SUFFIX,cohere.com
 DOMAIN-SUFFIX,dify.ai
 DOMAIN-SUFFIX,fireworks.ai
 DOMAIN-SUFFIX,groq.com
+DOMAIN-SUFFIX,jasper.ai
 DOMAIN-SUFFIX,lmarena.ai
 DOMAIN-SUFFIX,lovart.ai
 DOMAIN-SUFFIX,manus.im
@@ -193,15 +212,17 @@ DOMAIN-SUFFIX,together.ai
 DOMAIN-SUFFIX,together.xyz
 
 # Multimodal (Voice / Image / Music)
+DOMAIN-SUFFIX,clipdrop.co
 DOMAIN-SUFFIX,elevenlabs.com
 DOMAIN-SUFFIX,elevenlabs.io
 DOMAIN-SUFFIX,elevenlabsusercontent.com
 DOMAIN-SUFFIX,midjourney.com
+DOMAIN-SUFFIX,openart.ai
 DOMAIN-SUFFIX,suno.ai
 DOMAIN-SUFFIX,suno.com
 DOMAIN-SUFFIX,udio.com
 
-# Overseas editions of CN-origin AI (!cn; rescue from ChinaMax false DIRECT,
+# Overseas editions of CN-origin AI (!cn; match before direct.txt,
 # while domestic kimi.com / moonshot.cn / minimaxi.com / trae.com.cn / coze.cn stay DIRECT)
 DOMAIN-SUFFIX,coze.com
 DOMAIN-SUFFIX,kimi.ai
