@@ -1,0 +1,40 @@
+name: Check Shadowrocket rules
+
+on:
+  schedule:
+    - cron: '23 1 * * 6' # Saturday 09:23 Asia/Shanghai
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  routing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check subscriptions and routing
+        run: python3 tests/check_routes.py
+
+  upstream:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compare LOWERTOP with the last reviewed revision
+        env:
+          # Update after reviewing lazy_group.conf and syncing both main configs.
+          BASE: '1658c744265bf29fccc0b985ce941731fc8e397e'
+        run: |
+          root=https://raw.githubusercontent.com/LOWERTOP/Shadowrocket
+          curl -fsSL --retry 3 --max-time 30 "$root/$BASE/lazy_group.conf" -o baseline.conf
+          curl -fsSL --retry 3 --max-time 30 "$root/main/lazy_group.conf" -o current.conf
+          if ! cmp -s baseline.conf current.conf; then
+            echo "::error::Review changes in https://github.com/LOWERTOP/Shadowrocket/compare/$BASE...main"
+            diff -u baseline.conf current.conf
+          fi
