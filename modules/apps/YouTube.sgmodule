@@ -2,8 +2,8 @@
 #!desc=iOS / iPadOS 的 YouTube 与 YouTube Music 客户端去广告、拦截遥测、画中画与后台播放。只解密接口域名
 
 [Rule]
-# youtubei 走 QUIC 时响应脚本看不到流量，把它赶回 TCP。
-# googlevideo 不解密，视频继续走 QUIC。
+# 阻止 youtubei 接口使用 QUIC，让客户端回退到 TCP，供响应脚本处理。
+# 本模块不解密 googlevideo 视频流。NoDNSLeak 的 all-proxy 会阻止代理流量使用 QUIC。
 AND,((DOMAIN,youtubei.googleapis.com),(PROTOCOL,UDP)),REJECT-NO-DROP
 
 [URL Rewrite]
