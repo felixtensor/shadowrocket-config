@@ -1,0 +1,80 @@
+name: sing-box rules
+
+on:
+  pull_request:
+    paths:
+      - 'Main_no_ipv6.conf'
+      - 'rules/**'
+      - 'scripts/build_singbox.py'
+      - 'tests/check_singbox.py'
+      - '.github/workflows/sing-box.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'Main_no_ipv6.conf'
+      - 'rules/**'
+      - 'scripts/build_singbox.py'
+      - 'tests/check_singbox.py'
+      - '.github/workflows/sing-box.yml'
+  schedule:
+    - cron: '34 18 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sing-box-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install verified sing-box compiler
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 -o sb.tar.gz https://github.com/SagerNet/sing-box/releases/download/v1.14.6/sing-box-1.14.6-linux-amd64.tar.gz
+          echo '273e16c1c7881bee94d71e2e38f5bbb5e14971995fd8dd4e145394bf6d23311b  sb.tar.gz' | sha256sum -c -
+          tar xzf sb.tar.gz sing-box-1.14.6-linux-amd64/sing-box
+          echo "$RUNNER_TEMP/sing-box-1.14.6-linux-amd64" >> "$GITHUB_PATH"
+      - run: python3 scripts/build_singbox.py dist
+      - run: python3 tests/check_singbox.py dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sing-box-rules
+          path: dist/
+          retention-days: 7
+
+  publish:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: sing-box-rules
+          path: ${{ runner.temp }}/rules
+      - name: Publish changed rules only
+        run: |
+          if git ls-remote --exit-code --heads origin refs/heads/sing-box; then
+            git fetch origin refs/heads/sing-box
+            git switch -c sing-box FETCH_HEAD
+          else
+            git switch --orphan sing-box
+          fi
+          cp "$RUNNER_TEMP"/rules/{direct-domain,proxy-domain,direct-ip,proxy-ip}.srs "$RUNNER_TEMP/rules/manifest.json" .
+          git add -- *.srs manifest.json
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Update sing-box rules from ${GITHUB_SHA:0:10}"
+          git push origin HEAD:refs/heads/sing-box
