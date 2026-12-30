@@ -15,28 +15,29 @@ def matches(path, value):
 
 def check(directory):
     manifest = json.loads((directory / "manifest.json").read_text())
+    assert len(manifest["rules"]) == 4
     files = {}
     for rule in manifest["rules"]:
+        kind, action = rule["match"], rule["action"]
+        assert rule["file"] == f"{action}-{kind}.srs"
         path = directory / rule["file"]
         assert hashlib.sha256(path.read_bytes()).hexdigest() == rule["sha256"], path
-        files[rule["match"], rule["action"]] = path
+        files[kind, action] = path
     cases = {
-        "domain": {
-            "direct": ["www.apple.com", "www.icloud.com", "dl.steam.clngaa.com",
-                       "www.bilibiligame.cn", "www.qq.com", "nas.home.arpa", "example.invalid", "deepseek.com"],
-            "proxy": ["gspe1-ssl.ls.apple.com", "apple-relay.apple.com", "chatgpt.com",
-                      "chatgpt-async-webps-prod-us-1.webpubsub.azure.com", "checkip.amazonaws.com",
-                      "store.steampowered.com", "www.google.com", "browserleaks.com"],
-            "none": ["notopenai.example.org", "apple.example.org"],
-        },
-        "ip": {"direct": ["192.168.1.1", "100.64.0.1", "17.1.2.3"],
-               "proxy": ["24.199.123.28"], "none": ["::1"]},
+        ("domain", "direct"): "www.apple.com www.icloud.com dl.steam.clngaa.com www.bilibiligame.cn "
+                              "www.qq.com nas.home.arpa example.invalid deepseek.com",
+        ("domain", "proxy"): "gspe1-ssl.ls.apple.com apple-relay.apple.com chatgpt.com "
+                             "chatgpt-async-webps-prod-us-1.webpubsub.azure.com checkip.amazonaws.com "
+                             "store.steampowered.com www.google.com browserleaks.com",
+        ("domain", None): "notopenai.example.org apple.example.org",
+        ("ip", "direct"): "192.168.1.1 100.64.0.1 17.1.2.3",
+        ("ip", "proxy"): "24.199.123.28",
+        ("ip", None): "::1",
     }
-    for kind, targets in cases.items():
-        for expected, samples in targets.items():
-            for value in samples:
-                hits = [a for a in ("direct", "proxy") if matches(files[kind, a], value)]
-                assert hits == ([] if expected == "none" else [expected]), (value, hits, expected)
+    for (kind, expected), samples in cases.items():
+        for value in samples.split():
+            for action in ("direct", "proxy"):
+                assert matches(files[kind, action], value) == (action == expected), (value, action)
     print("Passed: subscription checksums and routing probes")
 
 

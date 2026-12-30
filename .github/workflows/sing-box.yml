@@ -2,7 +2,7 @@ name: sing-box rules
 
 on:
   pull_request:
-    paths:
+    paths: &sources
       - 'Main_no_ipv6.conf'
       - 'rules/**'
       - 'scripts/build_singbox.py'
@@ -10,12 +10,7 @@ on:
       - '.github/workflows/sing-box.yml'
   push:
     branches: [main]
-    paths:
-      - 'Main_no_ipv6.conf'
-      - 'rules/**'
-      - 'scripts/build_singbox.py'
-      - 'tests/check_singbox.py'
-      - '.github/workflows/sing-box.yml'
+    paths: *sources
   schedule:
     - cron: '34 18 * * *'
   workflow_dispatch:
@@ -25,7 +20,6 @@ permissions:
 
 concurrency:
   group: sing-box-${{ github.ref }}
-  cancel-in-progress: false
 
 jobs:
   build:
@@ -65,13 +59,14 @@ jobs:
           path: ${{ runner.temp }}/rules
       - name: Publish changed rules only
         run: |
-          if git ls-remote --exit-code --heads origin refs/heads/sing-box; then
-            git fetch origin refs/heads/sing-box
+          branch=$(git ls-remote --heads origin refs/heads/sing-box)
+          if [ -n "$branch" ]; then
+            git fetch --depth=1 origin refs/heads/sing-box
             git switch -c sing-box FETCH_HEAD
           else
             git switch --orphan sing-box
           fi
-          cp "$RUNNER_TEMP"/rules/{direct-domain,proxy-domain,direct-ip,proxy-ip}.srs "$RUNNER_TEMP/rules/manifest.json" .
+          cp "$RUNNER_TEMP"/rules/{*.srs,manifest.json} .
           git add -- *.srs manifest.json
           git diff --cached --quiet && exit 0
           git config user.name 'github-actions[bot]'
