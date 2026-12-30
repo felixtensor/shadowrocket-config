@@ -26,7 +26,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - name: Install verified sing-box compiler
@@ -38,7 +38,7 @@ jobs:
           echo "$RUNNER_TEMP/sing-box-1.14.6-linux-amd64" >> "$GITHUB_PATH"
       - run: python3 scripts/build_singbox.py dist
       - run: python3 tests/check_singbox.py dist
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: sing-box-rules
           path: dist/
@@ -52,8 +52,8 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
         with:
           name: sing-box-rules
           path: ${{ runner.temp }}/rules
